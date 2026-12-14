@@ -1071,63 +1071,88 @@ body.is-open .invitation-main {
   color: var(--cream-muted);
 }
 
-/* Dress Code Card */
+/* Dress Code Card — All Gold / Yellow Luxury Box */
 .dresscode-card {
   width: 100%;
-  padding: 22px 20px;
+  padding: 24px 20px;
   border-radius: 16px;
-  background: var(--velvet-card);
-  border: 1px solid var(--gold-border);
+  background: linear-gradient(145deg, #c68e24 0%, #f5dc88 46%, #e1af42 100%);
+  border: 1.5px solid #fff5cf;
+  color: #1c1002;
   box-shadow:
-    inset 0 0 24px rgba(217, 167, 66, 0.1),
-    0 12px 30px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 14px 34px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(217, 167, 66, 0.35);
+}
+
+.dresscode-card .section-eyebrow {
+  color: #4a2e04;
+  font-weight: 700;
 }
 
 .dresscode-emblem {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   margin: 0 auto 10px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--gold-light);
-  border: 1px solid var(--gold-border);
-  background: rgba(217, 167, 66, 0.14);
+  color: #2b1903;
+  border: 1px solid rgba(74, 46, 4, 0.35);
+  background: rgba(255, 248, 220, 0.42);
 }
 
 .dresscode-emblem svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 .dresscode-title {
   margin: 0 0 8px;
   font-family: var(--font-display);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 900;
+  color: #160c01;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.5);
 }
 
 .dresscode-desc {
   margin: 0 0 14px;
-  font-size: 15.5px;
-  line-height: 1.55;
-  color: var(--cream-text);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #1f1303;
 }
 
 .palette-pearls {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .pearl-dot {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 1px solid rgba(249, 231, 168, 0.65);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+  border: 1.5px solid rgba(28, 16, 2, 0.45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+
+.dresscode-prohibition {
+  margin: 0;
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #6b0616;
+  border: 1.5px solid #ffd8de;
+  color: #fff5f6;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(107, 6, 22, 0.45);
 }
 
 /* ==========================================================================

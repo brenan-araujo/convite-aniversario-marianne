@@ -535,34 +535,7 @@
       }
     });
 
-    // Guest count stepper & attendance radio toggle
-    const guestsInput = document.getElementById("rsvp-guests");
-    const guestsField = document.getElementById("guests-count-field");
-    const decBtn = document.getElementById("guests-dec");
-    const incBtn = document.getElementById("guests-inc");
-
-    if (decBtn && guestsInput) {
-      decBtn.addEventListener("click", () => {
-        const val = parseInt(guestsInput.value, 10) || 1;
-        guestsInput.value = String(Math.max(1, val - 1));
-      });
-    }
-    if (incBtn && guestsInput) {
-      incBtn.addEventListener("click", () => {
-        const val = parseInt(guestsInput.value, 10) || 1;
-        guestsInput.value = String(Math.min(8, val + 1));
-      });
-    }
-
-    document.querySelectorAll('input[name="presenca"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (guestsField) {
-          guestsField.style.display = radio.value === "sim" && radio.checked ? "block" : "none";
-        }
-      });
-    });
-
-    // RSVP form submit -> WhatsApp + Burst
+    // RSVP form submit -> WhatsApp + Burst (only name, no emojis in message)
     const rsvpForm = document.getElementById("rsvp-form");
     const confirmedBanner = document.getElementById("rsvp-confirmed-banner");
     if (rsvpForm) {
@@ -571,23 +544,11 @@
         const nome = (document.getElementById("rsvp-name")?.value || "").trim();
         if (!nome) return;
 
-        const presenca =
-          document.querySelector('input[name="presenca"]:checked')?.value || "sim";
-        const qtd = document.getElementById("rsvp-guests")?.value || "1";
-        const note = (document.getElementById("rsvp-note")?.value || "").trim();
-
         const lines = [
-          `✨ *Confirmação de Presença — Convite de ${CFG.nome || "Marianne"}* ✨`,
-          ``,
-          `👤 *Nome:* ${nome}`,
-          presenca === "sim"
-            ? `✅ *Presença:* Confirmada (${qtd} ${Number(qtd) === 1 ? "pessoa" : "pessoas"})`
-            : `💌 *Presença:* Infelizmente não poderei comparecer`,
-          `📅 *Evento:* ${CFG.dataFormatada || ""} às ${CFG.horario || ""}`
+          `Confirmação de Presença - Convite de ${CFG.nome || "Marianne"}`,
+          `Nome: ${nome}`,
+          `Presença confirmada para ${CFG.dataFormatada || ""} às ${CFG.horario || ""}.`
         ];
-        if (note) {
-          lines.push(`🌹 *Recado:* ${note}`);
-        }
 
         const phone = String(CFG.whatsappNumero || "").replace(/\D/g, "");
         const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;

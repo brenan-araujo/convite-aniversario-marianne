@@ -40,7 +40,8 @@ window.INVITE_CONFIG = {
   // Traje recomendado
   dressCodeTitulo: "Traje Passeio Completo / Gala",
   dressCodeDescricao:
-    "Tons sugeridos: vermelho, azul-marinho e branco. Proibido tons amarelados.",
+    "Tons sugeridos: vermelho, azul-marinho e branco.",
+  dressCodeProibicao: "Proibido tons amarelados",
 
   // Seção de Presentes / PIX
   presentes: {
