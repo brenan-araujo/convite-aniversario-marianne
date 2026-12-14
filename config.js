@@ -20,13 +20,13 @@ window.INVITE_CONFIG = {
   textoConvite:
     "Com imensa alegria, convidamos você e sua família para celebrar uma noite inesquecível de magia, música e encanto em homenagem à nossa princesa",
 
-  // Data e hora exata do evento no formato ISO-8601 (usada na contagem regressiva e no botão Salvar na Agenda)
-  dataISO: "2027-03-20T19:30:00-03:00",
+  // Data e hora exata do evento no formato ISO-8601 (usada na contagem regressiva)
+  dataISO: "2027-03-20T20:00:00-03:00",
 
   // Data e horário formatados para exibição no convite
   dataFormatada: "20 de Março de 2027",
   diaSemana: "Sábado",
-  horario: "19h30",
+  horario: "20h",
 
   // Local da celebração
   localNome: "Castelo dos Sonhos — Salão Real",
@@ -34,50 +34,26 @@ window.INVITE_CONFIG = {
   mapsUrl: "https://maps.google.com/?q=Salao+Real",
 
   // Número do WhatsApp para envio automático do RSVP (DDI + DDD + Número, apenas dígitos)
-  whatsappNumero: "5511999999999",
-  prazoRsvp: "10 de Março de 2027",
+  whatsappNumero: "556196751846",
+  prazoRsvp: "10 de Fevereiro",
 
   // Traje recomendado
   dressCodeTitulo: "Traje Passeio Completo / Gala",
   dressCodeDescricao:
-    "Sinta-se à vontade para brilhar em tons elegantes. Pedimos gentilmente que reservem o dourado e o azul-marinho real para a homenageada e a decoração da noite.",
-
-  // Cronograma da noite
-  programacao: [
-    {
-      horario: "19h30",
-      titulo: "Recepção Real",
-      descricao: "Boas-vindas no saguão iluminado à luz de velas, coquetel e registro de momentos."
-    },
-    {
-      horario: "20h30",
-      titulo: "Entrada da Princesa",
-      descricao: "O momento mais aguardado da noite: a chegada triunfal de Marianne ao salão."
-    },
-    {
-      horario: "21h15",
-      titulo: "Jantar Encantado",
-      descricao: "Banquete especial preparado para celebrar com familiares e grandes amigos."
-    },
-    {
-      horario: "22h30",
-      titulo: "Valsa & Baile sob as Estrelas",
-      descricao: "Dança real, brinde comemorativo e pista iluminada até o último acorde."
-    }
-  ],
+    "Tons sugeridos: vermelho, azul-marinho e branco. Proibido tons amarelados.",
 
   // Seção de Presentes / PIX
   presentes: {
     titulo: "Mimos & Presentes",
     descricao:
-      "Ter você celebrando este dia mágico já é o nosso maior tesouro. Caso deseje presentear Marianne com um mimo especial, deixamos algumas sugestões encantadoras:",
-    pixChave: "marianne.convite@exemplo.com.br",
-    pixBeneficiario: "Marianne — Aniversário Real",
+      "Ter você celebrando este dia mágico já é o nosso maior tesouro. Caso deseje presentear Marianne com um mimo especial, confira a lista de sugestões:",
+    pixChave: "08908012150",
+    pixBeneficiario: "Enviar comprovante para o mesmo número de confirmação (WhatsApp: 61 9675-1846)",
     sugestoes: [
-      "Joias delicadas ou acessórios dourados",
-      "Perfumes florais ou kits de beleza",
-      "Livros de fantasia e edição de colecionador",
-      "Contribuição via PIX para a viagem dos sonhos"
+      "Roupas P / PP ou 34",
+      "Tênis 36",
+      "Joias prata",
+      "Perfumes doces"
     ]
   },
 

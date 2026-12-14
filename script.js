@@ -44,32 +44,6 @@
       }
     }
 
-    // Populate Royal Timeline
-    const timelineEl = document.getElementById("timeline-list");
-    if (timelineEl && Array.isArray(CFG.programacao)) {
-      timelineEl.innerHTML = "";
-      CFG.programacao.forEach((item, index) => {
-        const article = document.createElement("article");
-        article.className = "timeline-item reveal reveal-up";
-        article.style.transitionDelay = `${index * 90}ms`;
-
-        const time = document.createElement("span");
-        time.className = "timeline-time";
-        time.textContent = item.horario || "";
-
-        const title = document.createElement("h3");
-        title.className = "timeline-title";
-        title.textContent = item.titulo || "";
-
-        const desc = document.createElement("p");
-        desc.className = "timeline-desc";
-        desc.textContent = item.descricao || "";
-
-        article.append(time, title, desc);
-        timelineEl.appendChild(article);
-      });
-    }
-
     // Populate Gifts Modal
     const giftsList = document.getElementById("gifts-list");
     if (giftsList && Array.isArray(CFG.presentes?.sugestoes)) {
@@ -652,43 +626,6 @@
         } catch {
           showToast(`PIX: ${pix}`);
         }
-      });
-    }
-
-    // Save Calendar (.ics)
-    const saveCalBtn = document.getElementById("save-calendar-btn");
-    if (saveCalBtn) {
-      saveCalBtn.addEventListener("click", () => {
-        const start = new Date(CFG.dataISO || Date.now());
-        const end = new Date(start.getTime() + 4.5 * 60 * 60 * 1000);
-        const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-
-        const icsContent = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//Convite Real Marianne//PT-BR",
-          "BEGIN:VEVENT",
-          `UID:convite-marianne-${start.getTime()}@convitereal`,
-          `DTSTAMP:${fmt(new Date())}`,
-          `DTSTART:${fmt(start)}`,
-          `DTEND:${fmt(end)}`,
-          `SUMMARY:Convite Real — ${CFG.nome || "Marianne"} (${CFG.subtitulo || "Aniversário"})`,
-          `DESCRIPTION:${CFG.textoConvite || "Celebração especial"}`,
-          `LOCATION:${CFG.localNome || ""} - ${CFG.endereco || ""}`,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `Convite-${(CFG.nome || "Marianne").replace(/\s+/g, "-")}.ics`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        showToast("✦ Evento salvo na agenda! ✦");
       });
     }
   }
