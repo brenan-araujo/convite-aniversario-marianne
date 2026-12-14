@@ -1,0 +1,13 @@
+# Arquivos brutos de origem (mantidos apenas localmente para não pesar o repositório)
+convite_marianne_3_paginas.pdf
+Gemini_Generated_Image_*.png
+Gemini_Generated_Image_*.jpeg
+WhatsApp Image *.jpeg
+
+# Sistema e ambiente
+.DS_Store
+Thumbs.db
+.vercel
+.env
+.env.*
+node_modules/

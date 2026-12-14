@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Convite Real — Marianne</title>
+  <meta name="description" content="Convite Real para celebrar uma noite encantada em homenagem a Marianne." />
+  <meta name="theme-color" content="#040c1f" />
+
+  <!-- Authentic Royal Princess Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="envelope-locked">
+  <!-- Interactive Gold Stardust, Rose Petals & Burst Canvas -->
+  <canvas id="magic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Royal Theater Vignette -->
+  <div class="royal-backdrop" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 0: GOLDEN WAX-SEAL ENVELOPE COVER
+       ========================================================= -->
+  <section id="envelope-stage" class="envelope-stage" aria-label="Envelope Dourado do Convite">
+    <div id="envelope-wrapper" class="envelope-wrapper">
+      <!-- Base glow seen beneath opening flaps -->
+      <div class="envelope-inner-glow" aria-hidden="true"></div>
+
+      <!-- Bottom Flap -->
+      <div class="envelope-flap flap-bottom" aria-hidden="true">
+        <img src="assets/envelope-cover.jpg" alt="" draggable="false" />
+        <div class="candelabra-glow" aria-hidden="true"></div>
+      </div>
+
+      <!-- Left Flap -->
+      <div class="envelope-flap flap-left" aria-hidden="true">
+        <img src="assets/envelope-cover.jpg" alt="" draggable="false" />
+      </div>
+
+      <!-- Right Flap -->
+      <div class="envelope-flap flap-right" aria-hidden="true">
+        <img src="assets/envelope-cover.jpg" alt="" draggable="false" />
+      </div>
+
+      <!-- Top Flap (hinges open in 3D) -->
+      <div class="envelope-flap flap-top" aria-hidden="true">
+        <img src="assets/envelope-cover.jpg" alt="" draggable="false" />
+        <div class="flap-specular" aria-hidden="true"></div>
+      </div>
+
+      <!-- Interactive Golden Wax Seal -->
+      <button
+        id="wax-seal-btn"
+        type="button"
+        class="wax-seal-btn"
+        aria-label="Toque no selo dourado para abrir o convite de Marianne"
+      >
+        <span class="seal-halo seal-halo-outer" aria-hidden="true"></span>
+        <span class="seal-halo seal-halo-inner" aria-hidden="true"></span>
+        <img
+          src="assets/wax-seal.png"
+          alt="Selo Real Dourado com inicial M"
+          class="seal-img"
+          draggable="false"
+        />
+        <span class="seal-sheen" aria-hidden="true"></span>
+      </button>
+
+      <!-- Subtle Royal Instruction Pill -->
+      <div class="envelope-caption" aria-hidden="true">
+        <span class="envelope-caption-kicker">Convite Real</span>
+        <span class="envelope-caption-sub" id="envelope-guest-hint">✦ Toque no selo para abrir ✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FLOATING TOP-RIGHT ROYAL CONTROLS
+       ========================================================= -->
+  <div id="royal-controls" class="royal-controls" aria-hidden="true">
+    <button
+      id="music-toggle"
+      type="button"
+      class="royal-pill-btn"
+      aria-label="Alternar música encantada"
+      aria-pressed="false"
+      title="Música Encantada"
+    >
+      <svg class="icon-svg icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <svg class="icon-svg icon-music-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M9 18V5l12-2v10" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="6" cy="18" r="3" />
+        <line x1="2" y1="2" x2="22" y2="22" stroke-linecap="round" />
+      </svg>
+      <span class="pill-label">Música</span>
+    </button>
+
+    <button
+      id="replay-envelope"
+      type="button"
+      class="royal-pill-btn"
+      aria-label="Fechar e ver o envelope dourado novamente"
+      title="Ver Envelope"
+    >
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="pill-label">Envelope</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN ROYAL INVITATION FLOW
+       ========================================================= -->
+  <main id="invitation-main" class="invitation-main" tabindex="-1">
+    <div class="invitation-column">
+      <!-- -------------------------------------------------------
+           SECTION 1: FRONTISPÍCIO REAL (PDF PAGE 1)
+           ------------------------------------------------------- -->
+      <section class="panel-hero" aria-label="Capa Real de Marianne">
+        <div class="hero-art-frame">
+          <img
+            src="assets/panel-hero.jpg"
+            alt="Castelo iluminado, brasão dourado M e rosa encantada sob redoma"
+            class="hero-art-img"
+            id="hero-parallax-img"
+          />
+
+          <!-- Enchanted ambient shimmer hotspots (castle spires + glass rose dome) -->
+          <div class="hero-castle-glow" aria-hidden="true"></div>
+          <div class="hero-rose-aura" aria-hidden="true"></div>
+          <div class="hero-vignette" aria-hidden="true"></div>
+
+          <!-- Top Delicate Royal Ribbon -->
+          <div class="hero-top-ribbon reveal reveal-fade">
+            <span class="ribbon-line"></span>
+            <span class="ribbon-text">✦ Convite Real ✦</span>
+            <span class="ribbon-line"></span>
+          </div>
+
+          <!-- Bottom Graceful Scroll Cue -->
+          <a href="#convite-principal" class="hero-scroll-cue reveal reveal-up" aria-label="Deslizar para ler o convite">
+            <span class="scroll-cue-text">Deslize para ler o convite</span>
+            <span class="scroll-cue-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------
+           SECTION 2: O CONVITE PRINCIPAL (PDF PAGE 2 — 3-SLICE FRAME)
+           ------------------------------------------------------- -->
+      <section id="convite-principal" class="royal-frame frame-p2" aria-label="Convite Principal">
+        <div class="frame-bg" aria-hidden="true">
+          <img src="assets/p2-top.jpg" alt="" class="frame-cap-top" />
+          <div class="frame-mid"></div>
+          <img src="assets/p2-bottom.jpg" alt="" class="frame-cap-bottom" />
+        </div>
+
+        <div class="frame-content">
+          <p class="royal-quote reveal reveal-up" data-config="fraseAbertura">
+            “Era uma vez um sonho guardado no coração que, em uma noite mágica, se torna realidade...”
+          </p>
+
+          <div class="ornament-divider reveal reveal-scale" aria-hidden="true">
+            <svg viewBox="0 0 220 26" fill="none">
+              <path d="M10 13H86M134 13H210" stroke="url(#goldGrad)" stroke-width="1" stroke-linecap="round" />
+              <path d="M96 13L110 4L124 13L110 22L96 13Z" stroke="url(#goldGrad)" stroke-width="1.2" fill="rgba(217,167,66,0.18)" />
+              <circle cx="110" cy="13" r="2.5" fill="#f9e7a8" />
+              <circle cx="88" cy="13" r="1.5" fill="#d9a742" />
+              <circle cx="132" cy="13" r="1.5" fill="#d9a742" />
+              <defs>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(217,167,66,0)" />
+                  <stop offset="50%" stop-color="#f9e7a8" />
+                  <stop offset="100%" stop-color="rgba(217,167,66,0)" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <p class="royal-preamble reveal reveal-up" data-config="textoConvite">
+            Com imensa alegria, convidamos você e sua família para celebrar uma noite inesquecível de magia, música e encanto em homenagem à nossa princesa
+          </p>
+
+          <header class="princess-header reveal reveal-scale">
+            <h1 class="princess-name gold-foil" data-config="nome">Marianne</h1>
+            <p class="princess-subtitle" data-config="subtitulo">Uma Noite Encantada</p>
+          </header>
+
+          <!-- Crown Crest Divider -->
+          <div class="crown-divider reveal reveal-fade" aria-hidden="true">
+            <svg viewBox="0 0 120 34" fill="none">
+              <path d="M12 24H42M78 24H108" stroke="rgba(249,231,168,0.55)" stroke-width="1" />
+              <path
+                d="M47 23L44 12L53 17L60 7L67 17L76 12L73 23H47Z"
+                stroke="#f9e7a8"
+                stroke-width="1.3"
+                fill="rgba(217,167,66,0.2)"
+                stroke-linejoin="round"
+              />
+              <circle cx="60" cy="5.5" r="1.6" fill="#fff6d6" />
+              <circle cx="44" cy="10.5" r="1.3" fill="#f9e7a8" />
+              <circle cx="76" cy="10.5" r="1.3" fill="#f9e7a8" />
+            </svg>
+          </div>
+
+          <!-- Live Countdown -->
+          <div class="countdown-block reveal reveal-up">
+            <p class="section-eyebrow">Contagem Regressiva</p>
+            <div id="countdown-grid" class="countdown-grid" aria-live="polite">
+              <div class="countdown-medallion">
+                <span class="cd-num gold-foil" id="cd-days">00</span>
+                <span class="cd-label">Dias</span>
+              </div>
+              <div class="countdown-medallion">
+                <span class="cd-num gold-foil" id="cd-hours">00</span>
+                <span class="cd-label">Horas</span>
+              </div>
+              <div class="countdown-medallion">
+                <span class="cd-num gold-foil" id="cd-mins">00</span>
+                <span class="cd-label">Min</span>
+              </div>
+              <div class="countdown-medallion">
+                <span class="cd-num gold-foil" id="cd-secs">00</span>
+                <span class="cd-label">Seg</span>
+              </div>
+            </div>
+            <p id="countdown-celebration" class="countdown-celebration" hidden>
+              ✦ É Hoje! A Noite Real Chegou! ✦
+            </p>
+          </div>
+
+          <!-- Date, Time & Venue Cards -->
+          <div class="details-stack">
+            <article class="luxury-card reveal reveal-up">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M16 3v4M8 3v4M3 10h18" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-kicker" data-config="diaSemana">Sábado</span>
+                <h2 class="card-title gold-foil" data-config="dataFormatada">20 de Março de 2027</h2>
+                <p class="card-meta">Às <strong data-config="horario">19h30</strong></p>
+              </div>
+            </article>
+
+            <article class="luxury-card reveal reveal-up">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="card-kicker">Local da Celebração</span>
+                <h2 class="card-title gold-foil" data-config="localNome">Castelo dos Sonhos — Salão Real</h2>
+                <p class="card-meta" data-config="endereco">Av. das Rosas Encantadas, 1500 — Jardim Real</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------
+           SECTION 3: PROGRAMAÇÃO & TRAJE REAL (PDF PAGE 2 — 3-SLICE FRAME)
+           ------------------------------------------------------- -->
+      <section id="programacao" class="royal-frame frame-p2" aria-label="Programação da Noite e Traje Real">
+        <div class="frame-bg" aria-hidden="true">
+          <img src="assets/p2-top.jpg" alt="" class="frame-cap-top" />
+          <div class="frame-mid"></div>
+          <img src="assets/p2-bottom.jpg" alt="" class="frame-cap-bottom" />
+        </div>
+
+        <div class="frame-content">
+          <div class="section-heading reveal reveal-up">
+            <span class="section-eyebrow">A Noite Encantada</span>
+            <h2 class="section-title gold-foil">Programação Real</h2>
+          </div>
+
+          <div id="timeline-list" class="royal-timeline">
+            <!-- Populated via config.js -->
+          </div>
+
+          <div class="ornament-divider reveal reveal-scale" aria-hidden="true">
+            <svg viewBox="0 0 220 26" fill="none">
+              <path d="M10 13H86M134 13H210" stroke="url(#goldGrad2)" stroke-width="1" stroke-linecap="round" />
+              <path d="M96 13L110 4L124 13L110 22L96 13Z" stroke="url(#goldGrad2)" stroke-width="1.2" fill="rgba(217,167,66,0.18)" />
+              <circle cx="110" cy="13" r="2.5" fill="#f9e7a8" />
+              <defs>
+                <linearGradient id="goldGrad2" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(217,167,66,0)" />
+                  <stop offset="50%" stop-color="#f9e7a8" />
+                  <stop offset="100%" stop-color="rgba(217,167,66,0)" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Dress Code Card -->
+          <article class="dresscode-card reveal reveal-up">
+            <div class="dresscode-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3l2.4 4.8 5.3.8-3.8 3.7.9 5.3L12 15l-4.8 2.6.9-5.3-3.8-3.7 5.3-.8L12 3z" />
+              </svg>
+            </div>
+            <span class="section-eyebrow">Código de Vestimenta</span>
+            <h3 class="dresscode-title gold-foil" data-config="dressCodeTitulo">Traje Passeio Completo / Gala</h3>
+            <p class="dresscode-desc" data-config="dressCodeDescricao">
+              Sinta-se à vontade para brilhar em tons elegantes. Pedimos gentilmente que reservem o dourado e o azul-marinho real para a homenageada e a decoração da noite.
+            </p>
+            <div class="palette-pearls" aria-label="Paleta inspirada na festa">
+              <span class="pearl-dot" style="background: radial-gradient(circle at 30% 30%, #f9e7a8, #9e6b1b);" title="Dourado Real (Reservado)"></span>
+              <span class="pearl-dot" style="background: radial-gradient(circle at 30% 30%, #24488c, #040c1f);" title="Azul Meia-Noite (Reservado)"></span>
+              <span class="pearl-dot" style="background: radial-gradient(circle at 30% 30%, #d92643, #6e0415);" title="Carmesim Rosa"></span>
+              <span class="pearl-dot" style="background: radial-gradient(circle at 30% 30%, #fff6e5, #c4b293);" title="Champagne & Pérola"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------
+           SECTION 4: PRESENÇA, LOCAL & PRESENTES (PDF PAGE 3 — 3-SLICE FRAME)
+           ------------------------------------------------------- -->
+      <section id="confirmacao" class="royal-frame frame-p3" aria-label="Confirmação de Presença, Localização e Presentes">
+        <div class="frame-bg" aria-hidden="true">
+          <img src="assets/p3-top.jpg" alt="" class="frame-cap-top" />
+          <div class="frame-mid"></div>
+          <img src="assets/p3-bottom.jpg" alt="" class="frame-cap-bottom" />
+        </div>
+
+        <div class="frame-content">
+          <div class="section-heading reveal reveal-up">
+            <span class="section-eyebrow">Sua Presença é Essencial</span>
+            <h2 class="section-title gold-foil">Confirmação &amp; Detalhes</h2>
+            <p class="rsvp-deadline">
+              Gentileza confirmar até <strong data-config="prazoRsvp">10 de Março de 2027</strong>
+            </p>
+          </div>
+
+          <div id="rsvp-confirmed-banner" class="rsvp-confirmed-banner" hidden>
+            ✦ Confirmação preparada! Aguardamos você com muito carinho.
+          </div>
+
+          <div class="action-grid">
+            <button id="open-rsvp-btn" type="button" class="btn-royal btn-royal-primary reveal reveal-up">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Confirmar Presença</span>
+            </button>
+
+            <a
+              id="maps-link"
+              href="https://maps.google.com/?q=Salao+Real"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-royal reveal reveal-up"
+            >
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              <span>Como Chegar (Mapa)</span>
+            </a>
+
+            <button id="copy-address-btn" type="button" class="btn-royal reveal reveal-up">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copiar Endereço</span>
+            </button>
+
+            <button id="open-gifts-btn" type="button" class="btn-royal reveal reveal-up">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+              </svg>
+              <span>Sugestão de Presentes</span>
+            </button>
+
+            <button id="save-calendar-btn" type="button" class="btn-royal reveal reveal-up">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4" stroke-linecap="round" />
+              </svg>
+              <span>Salvar na Agenda</span>
+            </button>
+          </div>
+
+          <footer class="closing-signature reveal reveal-up">
+            <p class="closing-quote" data-config="mensagemFinal">
+              Sua presença é o maior presente e tornará este conto de fadas eternamente inesquecível.
+            </p>
+            <p class="closing-sign-label">Com carinho,</p>
+            <p class="closing-name gold-foil" data-config="nome">Marianne</p>
+            <div class="mini-seal-crest" aria-hidden="true">
+              <img src="assets/wax-seal.png" alt="" />
+            </div>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       RSVP MODAL
+       ========================================================= -->
+  <div id="rsvp-modal" class="royal-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="rsvp-modal"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="rsvp-modal" aria-label="Fechar janela">
+        &times;
+      </button>
+      <span class="section-eyebrow">Confirmação Real</span>
+      <h2 id="rsvp-modal-title" class="modal-title gold-foil">Confirmar Presença</h2>
+      <p class="modal-subtitle">Preencha seus dados para enviar sua confirmação diretamente pelo WhatsApp.</p>
+
+      <form id="rsvp-form" class="royal-form">
+        <div class="form-field">
+          <label for="rsvp-name">Nome completo</label>
+          <input
+            id="rsvp-name"
+            name="nome"
+            type="text"
+            required
+            placeholder="Ex: Maria Clara & Família"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-field">
+          <label>Você poderá comparecer?</label>
+          <div class="radio-pills">
+            <label class="radio-pill">
+              <input type="radio" name="presenca" value="sim" checked />
+              <span>✦ Sim, estarei lá!</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="presenca" value="nao" />
+              <span>Infelizmente não poderei</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field" id="guests-count-field">
+          <label for="rsvp-guests">Quantidade de pessoas (incluindo você)</label>
+          <div class="stepper">
+            <button type="button" id="guests-dec" class="stepper-btn" aria-label="Diminuir convidados">−</button>
+            <input id="rsvp-guests" name="convidados" type="number" min="1" max="8" value="1" readonly />
+            <button type="button" id="guests-inc" class="stepper-btn" aria-label="Aumentar convidados">+</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="rsvp-note">Recado carinhoso para Marianne (opcional)</label>
+          <textarea
+            id="rsvp-note"
+            name="mensagem"
+            rows="2"
+            placeholder="Deixe uma mensagem especial para esta noite mágica..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-royal btn-royal-primary">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span>Enviar Confirmação via WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GIFTS / PIX MODAL
+       ========================================================= -->
+  <div id="gifts-modal" class="royal-modal" role="dialog" aria-modal="true" aria-labelledby="gifts-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="gifts-modal"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="gifts-modal" aria-label="Fechar janela">
+        &times;
+      </button>
+      <span class="section-eyebrow">Lista Real</span>
+      <h2 id="gifts-modal-title" class="modal-title gold-foil" data-config="presentesTitulo">Mimos &amp; Presentes</h2>
+      <p class="modal-subtitle" data-config="presentesDescricao">
+        Ter você celebrando este dia mágico já é o nosso maior tesouro.
+      </p>
+
+      <ul id="gifts-list" class="gifts-list">
+        <!-- Populated via config.js -->
+      </ul>
+
+      <div class="pix-box">
+        <span class="pix-label">Chave PIX</span>
+        <strong id="pix-key-text" class="pix-value">marianne.convite@exemplo.com.br</strong>
+        <span id="pix-owner-text" class="pix-owner">Marianne — Aniversário Real</span>
+        <button id="copy-pix-btn" type="button" class="btn-royal btn-royal-primary">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span>Copiar Chave PIX</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Gilded Toast -->
+  <div id="royal-toast" class="royal-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
